@@ -82,6 +82,10 @@ class UserAgent
         # https://stackoverflow.com/questions/16403295/what-is-the-name-of-the-google-pagespeed-user-agent
         elsif detect_product("Chrome-Lighthouse")
           true
+        # iMessage link preview requests may include "(MobileSMS/1.0)" in a comment
+        # https://stackoverflow.com/questions/41499402/what-is-the-user-agent-string-for-ios-macos-imessage
+        elsif detect_comment_match(/MobileSMS/i)
+          true
         elsif product = application.product
           product.include?('bot')
         else
