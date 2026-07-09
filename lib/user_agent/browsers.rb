@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'user_agent/browsers/base'
 require 'user_agent/browsers/chrome'
 require 'user_agent/browsers/edge'

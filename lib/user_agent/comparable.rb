@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class UserAgent
   # A custom Comparable module that will always return false
   # if the <=> returns false

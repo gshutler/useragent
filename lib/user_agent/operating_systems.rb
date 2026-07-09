@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class UserAgent
   module OperatingSystems
     IOS_VERSION_REGEX = /CPU (?:iPhone |iPod )?OS ([\d_]+) like Mac OS X/

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'user_agent/comparable'
 require 'user_agent/browsers'
 require 'user_agent/operating_systems'
