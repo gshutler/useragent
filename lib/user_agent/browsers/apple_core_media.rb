@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class UserAgent
   module Browsers
     # CoreMedia is a framework on iOS and is used by various iOS apps to playback media.
