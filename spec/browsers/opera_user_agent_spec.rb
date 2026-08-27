@@ -219,4 +219,46 @@ describe "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
   it "should return '28.0.1750.48' as it's version" do
     expect(@useragent.version).to eq("28.0.1750.48")
   end
+
+  it { expect(@useragent).not_to be_mobile }
+end
+
+describe "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 OPR/134.0.0.0" do
+  before do
+    @useragent = UserAgent.parse("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 OPR/134.0.0.0")
+  end
+
+  it_should_behave_like "Opera browser"
+
+  it "should return '134.0.0.0' as its version" do
+    expect(@useragent.version).to eq("134.0.0.0")
+  end
+
+  it "should return 'Windows' as its platform" do
+    expect(@useragent.platform).to eq("Windows")
+  end
+
+  it "should return 'Windows 10' as its os" do
+    expect(@useragent.os).to eq("Windows 10")
+  end
+
+  it { expect(@useragent).not_to be_mobile }
+end
+
+describe "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36 OPR/100.0.0.0" do
+  before do
+    @useragent = UserAgent.parse("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36 OPR/100.0.0.0")
+  end
+
+  it_should_behave_like "Opera browser"
+
+  it "should return '100.0.0.0' as its version" do
+    expect(@useragent.version).to eq("100.0.0.0")
+  end
+
+  it "should return 'Android 10' as its os" do
+    expect(@useragent.os).to eq("Android 10")
+  end
+
+  it { expect(@useragent).to be_mobile }
 end

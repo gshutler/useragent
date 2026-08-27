@@ -46,7 +46,7 @@ class UserAgent
       end
 
       def mobile?
-        mini?
+        mini? || super
       end
 
       def os
@@ -70,13 +70,14 @@ class UserAgent
       end
 
       private
-        def mini?
-          /Opera Mini/ === application
-        end
 
-        def macintosh?
-          platform == 'Macintosh'
-        end
+      def mini?
+        /Opera Mini/ === application
+      end
+
+      def macintosh?
+        platform == 'Macintosh'
+      end
     end
   end
 end
